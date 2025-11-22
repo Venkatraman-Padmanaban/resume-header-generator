@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Header Generator</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f3f4f6;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .card {
+      width: 540px;
+      max-width: calc(100% - 32px);
+      background: #fff;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .title {
+      margin: 0 0 4px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .subtitle {
+      text-align: center;
+      margin: 0 0 18px;
+      color: #6b7280;
+      font-size: 13px;
+    }
+    .field { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+    input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+    .row .field {
+      flex: 1;
+      margin-bottom: 0;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn:active { transform: translateY(1px); }
+
+    .section-label {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    /* Preview header styling (to mimic resume layout) */
+    .header-preview {
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 16px 18px;
+    }
+    .header-name {
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 18px;
+    }
+    .header-role {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 2px;
+      color: #374151;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .header-left {
+      flex: 1;
+      text-align: left;
+    }
+    .header-right {
+      flex: 1;
+      text-align: right;
+    }
+    .header-single {
+      margin-top: 4px;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 6px;
+      padding: 10px 11px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13px;
+      background: #f9fafb;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+    }
+    .copy-btn {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .helper {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 class="title">Resume Header Generator</h1>
+    <p class="subtitle">
+      Creates a clean header: Name & Role centered, contact left, city right.
+    </p>
+
+    <div class="field">
+      <label for="name">Full Name (official)</label>
+      <input id="name" type="text" placeholder="e.g., Venkatraman Padmanaban" />
+    </div>
+
+    <div class="field">
+      <label for="role">Job Profile / Target Role</label>
+      <input id="role" type="text" placeholder="e.g., Business Analyst" />
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="mobile">Mobile Number (10 digits)</label>
+        <input id="mobile" type="text" placeholder="e.g., 9876543210" />
+      </div>
+      <div class="field">
+        <label for="email">Email ID</label>
+        <input id="email" type="email" placeholder="e.g., venkatraman@gmail.com" />
+      </div>
+    </div>
+
+    <div class="field" style="margin-top: 10px;">
+      <label for="city">City (only)</label>
+      <input id="city" type="text" placeholder="e.g., Chennai" />
+    </div>
+
+    <button class="btn" id="generateBtn">Generate Header</button>
+
+    <div class="section-label">Preview (layout as it will appear on resume)</div>
+    <div id="preview" class="header-preview">
+      <div class="header-name">YOUR NAME</div>
+      <div class="header-role">Your Target Role</div>
+      <div class="header-row">
+        <div class="header-left">Mobile: +91 98765 43210</div>
+        <div class="header-right">Address: Chennai</div>
+      </div>
+      <div class="header-single">Email: your.email@example.com</div>
+    </div>
+
+    <div class="section-label" style="margin-top: 14px;">Plain text version (for copy–paste)</div>
+    <textarea id="output" readonly></textarea>
+    <button class="copy-btn" id="copyBtn">Copy header text</button>
+
+    <div class="helper">
+      Rule: if you enter a 10-digit mobile number, it will be formatted as
+      <code>+91 98765 43210</code> for readability. Name is UPPERCASE and centered;
+      role is centered; mobile &amp; email are left aligned; city is right aligned.
+    </div>
+  </div>
+
+  <script>
+    function formatIndianMobile(raw) {
+      if (!raw) return "";
+      const digits = raw.replace(/\D/g, ""); // keep only 0-9
+
+      if (digits.length === 10) {
+        // Format: +91 98765 43210
+        const firstFive = digits.slice(0, 5);
+        const lastFive = digits.slice(5);
+        return `+91 ${firstFive} ${lastFive}`;
+      }
+
+      // If not 10 digits, just return the original trimmed input
+      return raw.trim();
+    }
+
+    function generateHeader() {
+      const nameRaw = (document.getElementById("name").value || "").trim();
+      const roleRaw = (document.getElementById("role").value || "").trim();
+      const mobileRaw = (document.getElementById("mobile").value || "").trim();
+      const emailRaw = (document.getElementById("email").value || "").trim();
+      const cityRaw = (document.getElementById("city").value || "").trim();
+
+      if (!nameRaw) {
+        alert("Please enter your full name.");
+        return;
+      }
+      if (!roleRaw) {
+        alert("Please enter your job profile / target role.");
+        return;
+      }
+      if (!mobileRaw) {
+        alert("Please enter your mobile number.");
+        return;
+      }
+      if (!emailRaw) {
+        alert("Please enter your email ID.");
+        return;
+      }
+      if (!cityRaw) {
+        alert("Please enter your city (address).");
+        return;
+      }
+
+      const name = nameRaw.toUpperCase(); // as per good example
+      const role = roleRaw;               // keep as entered (you can enforce Title Case later if needed)
+      const mobileFormatted = formatIndianMobile(mobileRaw);
+      const city = cityRaw;
+
+      const preview = document.getElementById("preview");
+      const output = document.getElementById("output");
+
+      // Build HTML preview
+      preview.innerHTML = `
+        <div class="header-name">${name}</div>
+        <div class="header-role">${role}</div>
+        <div class="header-row">
+          <div class="header-left">Mobile: ${mobileFormatted}</div>
+          <div class="header-right">Address: ${city}</div>
+        </div>
+        <div class="header-single">Email: ${emailRaw}</div>
+      `;
+
+      // Build plain text version (good for Word/Docs or ATS)
+      const textHeader =
+        `${name}\n` +
+        `${role}\n` +
+        `Mobile: ${mobileFormatted}    Address: ${city}\n` +
+        `Email: ${emailRaw}`;
+
+      output.value = textHeader;
+    }
+
+    function copyHeader() {
+      const out = document.getElementById("output");
+      if (!out.value.trim()) return;
+      out.select();
+      out.setSelectionRange(0, out.value.length);
+      document.execCommand("copy");
+      alert("Header copied. You can now paste it into your resume.");
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", generateHeader);
+    document.getElementById("copyBtn").addEventListener("click", copyHeader);
+  </script>
+
+</body>
+</html>
